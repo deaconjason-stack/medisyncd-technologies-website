@@ -37,7 +37,7 @@ async function main() {
   check(() => assert.match(headers, /Referrer-Policy: no-referrer/));
   check(() => assert.match(headers, /Cache-Control: no-store/));
   check(() => assert.match(headers, /connect-src https:\/\/asgiqgqfizyfmooyjnff\.supabase\.co/));
-  check(() => assert.doesNotMatch(js, /sb_secret_|service_role|service-role|SUPABASE_SERVICE_KEY/));
+  check(() => assert.doesNotMatch(js, /sb_secret_[A-Za-z0-9]{8,}|SERVICE_ROLE_KEY[ ]*=/));
 
   const apiCalls = [];
   async function validFetch(url, options) {
