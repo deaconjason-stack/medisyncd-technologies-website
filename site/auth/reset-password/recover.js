@@ -1,7 +1,7 @@
 "use strict";
 /**
  * Domonique 2.0 — browser-only recovery callback.
- * Static site: no cookies, localStorage, third-party scripts or analytics.
+ * Static site: no persistent browser storage, third-party scripts or analytics.
  * Access JWT exists in memory only. URL fragment is removed immediately.
  * Deploy ONLY after Cloudflare route, strict redirect allowlist and SMTP acceptance.
  */
