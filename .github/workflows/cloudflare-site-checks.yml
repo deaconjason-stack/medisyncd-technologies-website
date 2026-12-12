@@ -6,6 +6,7 @@ on:
       - 'site/**'
       - 'scripts/site_smoke.py'
       - '.github/workflows/cloudflare-site-checks.yml'
+      - 'scripts/recovery_smoke.cjs'
   push:
     branches: [main]
     paths:
@@ -25,3 +26,5 @@ jobs:
           persist-credentials: false
       - name: Validate static website
         run: python3 scripts/site_smoke.py
+      - name: Validate Domonique recovery callback (mock-only)
+        run: node scripts/recovery_smoke.cjs
